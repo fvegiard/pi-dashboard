@@ -175,6 +175,9 @@ describe("packaged Electron — bundled-node wins", () => {
 describe("Electron dev — bundled-node misses, falls through to system", () => {
   // electron-forge start: resourcesPath points at the source tree, no
   // <resourcesPath>/node/ subdir.
+  // Use a synthetic path. In Node containers /usr/local/bin/node is
+  // process.execPath, which the self-recursion guard must reject.
+  const systemNode = "/mock-system/bin/node";
   const DEV_RP = "/Users/dev/Project/pi-agent-dashboard/packages/electron";
 
   it("node falls through to where, source 'system'", () => {
@@ -182,11 +185,11 @@ describe("Electron dev — bundled-node misses, falls through to system", () => 
       platform: "darwin",
       resourcesPath: DEV_RP,
       exists: () => false, // nothing on disk at the resources path
-      which: (n) => (n === "node" ? "/usr/local/bin/node" : null),
+      which: (n) => (n === "node" ? systemNode : null),
     });
     const res = r.resolve("node");
     expect(res.ok).toBe(true);
-    expect(res.path).toBe("/usr/local/bin/node");
+    expect(res.path).toBe(systemNode);
     expect(res.source).toBe("system");
     const trail = res.tried.map((t) => t.strategy);
     expect(trail).toContain("bundled-node");

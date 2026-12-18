@@ -6,5 +6,18 @@
     "packages/shared",
     "packages/extension",
     "packages/dashboard-plugin-runtime"
-  ]
+  ],
+  "devDependencies": {
+    "@biomejs/biome": "2.5.1",
+    "@earendil-works/pi-ai": "0.84.4",
+    "@vitest/coverage-v8": "4.1.12",
+    "prettier": "3.10.3",
+    "vitest": "4.1.12"
+  },
+  "scripts": {
+    "test": "vitest run --dir packages --maxWorkers=3",
+    "build": "node -e \"require('node:fs').mkdirSync('dist', { recursive: true })\" && npm pack --workspaces --ignore-scripts --pack-destination=dist",
+    "lint": "biome lint packages --reporter=summary",
+    "format:check": "prettier --check package.json biome.json tsconfig.base.json docs/faq.md ../../.github/workflows/ci.yml"
+  }
 }
