@@ -2,7 +2,7 @@ name: Continuous Integration
 
 on:
   push:
-    branches: [main, develop, codex/pi-ci-2026-12-17]
+    branches: [main, develop]
   pull_request:
     branches: [main, develop]
   schedule:
